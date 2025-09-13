@@ -1,0 +1,29 @@
+RewriteEngine On
+RewriteBase /
+
+# Redirect old news URLs to new SEO URLs
+RewriteCond %{QUERY_STRING} ^id=([0-9]+)$
+RewriteRule ^news-detail\.php$ /news/%1/? [R=301,L]
+
+# SEO-friendly news URL routing
+RewriteRule ^news/([^/]+)/?$ news-detail.php?slug=$1 [NC,L,QSA]
+
+# Category pages
+RewriteRule ^category/([^/]+)/?$ category.php?slug=$1 [NC,L,QSA]
+
+# Search page
+RewriteRule ^search/?$ index.php [NC,L,QSA]
+
+# Hide .php extension for other pages
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^.]+)$ $1.php [NC,L]
+
+# Block direct access to sensitive files
+RewriteRule ^(config|includes|sql)/.*$ - [F,L]
+
+# Force trailing slash for directories
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ $1/ [R=301,L]
